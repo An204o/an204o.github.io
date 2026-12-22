@@ -81,7 +81,8 @@ track()
 const findBox=document.querySelector('#searchbox'),q=document.querySelector('#q'),matches=document.querySelector('#matches')
 const entries=all('#profile,article,#research,.job,.pair>div,#contact').map(el=>{
  const title=el.querySelector('h3')?.textContent||el.querySelector('h2').textContent
- const text=[el.closest('section').querySelector('h2').textContent,...Array.from(el.querySelectorAll('p,h3,small,.tools,time,.job>div,a,h4')).map(x=>x.textContent),...Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent)].join(' ')
+ const copy=el.cloneNode(true);copy.querySelectorAll('h2,h3,h4,p,div,small,time,a,button').forEach(node=>node.append(' '))
+ const text=[el.closest('section').querySelector('h2').textContent,...Array.from(copy.querySelectorAll('p,h3,small,.tools,time,.job>div,a,h4')).map(x=>x.textContent),...Array.from(el.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent)].join(' ')
  return {id:el.id,title,text:text.replace(/\s+/g,' '),section:el.closest('section').querySelector('h2').textContent}
 })
 function search(){
@@ -96,7 +97,7 @@ function search(){
   const sub=document.createElement('span')
   const at=text.indexOf(terms[0])
   const start=at<35?0:text.lastIndexOf(' ',at-23)+1
-  sub.textContent=terms[0]? (start?'…':'')+entry.text.slice(start,at+70).replace(/ [^ ]*$/,'')+(at+70<text.length?'…':''):entry.section
+  sub.textContent=terms[0]? (start?'…':'')+entry.text.slice(start,at+70).replace(/ [^ ]*$/,word=>at+70<text.length?'':word)+(at+70<text.length?'…':''):entry.section
   link.append(sub)
   matches.append(link)
  }
