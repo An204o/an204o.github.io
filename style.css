@@ -77,3 +77,9 @@ dialog[open] .close{display:block}
 #matches a{padding-inline:5px}
 article dialog{padding-right:54px}
 article dialog .close{margin-right:-46px}
+.job>div{grid-column:3/10}
+.org-logo{grid-column:10/-1;align-self:center;justify-self:center;display:block;width:min(100%,186px);height:auto;filter:grayscale(1) invert(1);opacity:.68}
+#glacier .org-logo{width:min(100%,136px);filter:grayscale(1) invert(1) brightness(.7)}
+.dark .job .org-logo{filter:grayscale(1);opacity:.85}
+@media(max-width:960px){.job>div{grid-column:4/10}}
+@media(max-width:700px){.job{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.job time{grid-column:1}.job>div{grid-column:1/-1}.job .org-logo{grid-column:2;grid-row:1;justify-self:end;width:min(100%,150px)}#glacier .org-logo{width:min(100%,108px)}}
